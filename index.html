@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#efe9dd">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>pm — projects, onboarding and automatic reports</title>
+  <meta name="description" content="A simple project board, check-ins, risk log and decision log that writes your status reports for you.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23efe9dd'/><text x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%232a2622'>pm</text></svg>">
+  <link rel="stylesheet" href="css/styles.css?v=2.19.0">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>
+          <div class="brand-name">pm</div>
+          <div class="brand-sub">Plans, onboarding &amp; reports</div>
+        </div>
+      </div>
+      <button class="info-btn" id="guide-btn" type="button" aria-label="Quick guide: steps for each role" title="Quick guide: steps for each role (I)">i</button>
+      <label class="proj-switch"><span>Project</span><select id="project-switch" aria-label="Current project"></select></label>
+      <button class="ask-btn" id="ask-side" type="button"><span class="sb-l"><svg viewBox="0 0 24 24"><path d="M12 3c.8 5.5 3.5 8.2 9 9-5.5.8-8.2 3.5-9 9-.8-5.5-3.5-8.2-9-9 5.5-.8 8.2-3.5 9-9Z"/></svg>Ask AI</span><kbd>A</kbd></button>
+      <button class="search-btn" id="search-btn" type="button" aria-label="Search"><span class="sb-l"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="sb-t">Search</span></span><kbd>Ctrl K</kbd></button>
+      <nav class="nav" id="nav">
+        <a href="#home" data-view="home"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/></svg></span><span class="lbl">Home</span></a>
+        <a href="#plan" data-view="plan"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.5 4 2.5 4H5"/></svg></span><span class="lbl">Plan</span></a>
+        <a href="#board" data-view="board"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9.2 4v16M14.8 4v16"/></svg></span><span class="lbl">Task board</span></a>
+        <a href="#checkins" data-view="checkins"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.6 2.6 4.9-5.4"/></svg></span><span class="lbl">Check-ins</span></a>
+        <div class="nav-label">Track</div>
+        <a href="#risks" data-view="risks" class="sec"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 4 3 19.5h18Z"/><path d="M12 10v4.2M12 17.2v.1"/></svg></span><span class="lbl">Risks</span></a>
+        <a href="#decisions" data-view="decisions" class="sec"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 5.5h10.5l3 3-3 3H5Z"/><path d="M8 21h8"/></svg></span><span class="lbl">Decisions</span></a>
+        <a href="#reports" data-view="reports" class="sec"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4 4v13h-11.5Z"/><path d="M13.5 3.5v4.5h4.5M9.5 12.5h5M9.5 16h5"/></svg></span><span class="lbl">Reports</span></a>
+        <div class="nav-label">People &amp; setup</div>
+        <a href="#team" data-view="team" class="sec"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 5.4a3.3 3.3 0 0 1 0 6.2M17.6 14.6c1.8.6 3 2.2 3.4 4.9"/></svg></span><span class="lbl">Team</span></a>
+        <a href="#onboard" data-view="onboard" class="sec"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.3 8.7-2 4.6-4.6 2 2-4.6Z"/></svg></span><span class="lbl">Onboarding</span></a>
+        <a href="#settings" data-view="settings" class="sec"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><span class="lbl">Settings</span></a>
+        <button class="nav-more" id="nav-more" type="button" aria-haspopup="true" aria-expanded="false"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></span><span class="lbl">More</span></button>
+      </nav>
+      <div class="side-foot">
+        <div class="seg view-seg" role="group" aria-label="How much each screen shows"><button type="button" data-v="simple" title="Each screen shows what needs doing now; the rest is folded away">Simple</button><button type="button" data-v="full" title="Show everything on every screen">Everything</button></div>
+        <button type="button" class="smart-status share-status" id="share-status" hidden><span class="dot"></span><span class="txt"></span></button>
+        <div class="smart-status" id="smart-status" title="Sentence embeddings run in your browser">
+          <span class="dot"></span><span class="txt">Smart suggestions off</span>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="kbd-hint"><kbd>N</kbd> new task · <kbd>/</kbd> quick add · <kbd>I</kbd> guide</div>
+      </div>
+    </aside>
+
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <div class="more-sheet" id="more-sheet"><div class="more-panel" role="menu" aria-label="More pages"><b>More</b><div class="more-grid" id="more-grid"></div><div class="seg view-seg" role="group" aria-label="How much each screen shows"><button type="button" data-v="simple">Simple</button><button type="button" data-v="full">Everything</button></div></div></div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
+    <header class="drawer-head"><h2 id="drawer-title"></h2><button class="icon-btn" id="drawer-close" aria-label="Close">✕</button></header>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="palette" id="palette" role="dialog" aria-label="Search everything">
+    <div class="pal-box"><input class="input" placeholder="Search tasks, risks, decisions, questions…" aria-label="Search" autocomplete="off"><div class="pal-results"></div>
+      <div class="pal-foot"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</div></div>
+  </div>
+
+  <aside class="ask" id="ask" aria-hidden="true" role="dialog" aria-label="Ask AI">
+    <header class="ask-head"><div style="min-width:0"><b>Ask AI</b><div class="small muted" id="ask-sub"></div></div><span class="spacer"></span>
+      <button class="icon-btn" id="ask-new" type="button" title="New conversation">↺</button><button class="icon-btn" id="ask-close" type="button" aria-label="Close">✕</button></header>
+    <div class="ask-body" id="ask-body" aria-live="polite"></div>
+    <form class="ask-form" id="ask-form"><textarea class="input" id="ask-input" rows="2" placeholder="Ask about this project, or ask for a change…" aria-label="Your question"></textarea><button class="btn primary" id="ask-send" type="submit">Send</button></form>
+  </aside>
+  <button class="ask-fab" id="ask-fab" type="button" title="Ask AI about this project (A)"><svg viewBox="0 0 24 24"><path d="M12 3c.8 5.5 3.5 8.2 9 9-5.5.8-8.2 3.5-9 9-.8-5.5-3.5-8.2-9-9 5.5-.8 8.2-3.5 9-9Z"/></svg>Ask AI</button>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="js/util.js?v=2.19.0"></script>
+  <script src="js/seed.js?v=2.19.0"></script>
+  <script src="js/embeddings.js?v=2.19.0"></script>
+  <script src="js/ai.js?v=2.19.0"></script>
+  <script src="js/smart.js?v=2.19.0"></script>
+  <script src="js/github.js?v=2.19.0"></script>
+  <script src="js/share.js?v=2.19.0"></script>
+  <script src="js/reports.js?v=2.19.0"></script>
+  <script src="js/app.js?v=2.19.0"></script>
+</body>
+</html>

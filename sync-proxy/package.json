@@ -1,0 +1,8 @@
+{
+  "name": "pmreports-sync-proxy",
+  "private": true,
+  "description": "Tiny zero-dependency sync proxy (Vercel or VPS) so pmreports teammates sync via GitHub without personal tokens.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
